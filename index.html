@@ -1,0 +1,138 @@
+<!--
+  ╔══════════════════════════════════════════════════════════╗
+  ║           AI DEBATE ARENA — HOW TO RUN                  ║
+  ╠══════════════════════════════════════════════════════════╣
+  ║  1. Open this folder in Visual Studio Code               ║
+  ║  2. Folder structure:                                    ║
+  ║       index.html                                         ║
+  ║       style.css                                          ║
+  ║       script.js                                          ║
+  ║       /assets/bgmusic.mp3                                ║
+  ║  3. Install the "Live Server" extension in VS Code       ║
+  ║  4. Right-click index.html → "Open with Live Server"     ║
+  ║  Note: bgmusic.mp3 is optional — app works without it    ║
+  ╚══════════════════════════════════════════════════════════╝
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Debate Arena</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ───── NOISE OVERLAY ───── -->
+  <div class="noise"></div>
+
+  <!-- ───── FLOATING ORBS ───── -->
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <!-- ═══════════════════════════════════════
+       SCREEN 1 — TOPIC SELECTION
+  ═══════════════════════════════════════ -->
+  <section id="screen-topic" class="screen active">
+    <div class="topic-inner">
+      <div class="logo-badge">⚡ LIVE</div>
+      <h1 class="arena-title">AI Debate<br/><span>Arena</span></h1>
+      <p class="arena-sub">Pick a topic. Watch AI minds clash. Join the chaos.</p>
+
+      <div class="topic-input-wrap">
+        <input
+          id="topic-input"
+          type="text"
+          placeholder="Type your debate topic…"
+          maxlength="120"
+          autocomplete="off"
+        />
+        <button id="start-btn" class="btn-primary">Start Debate ⚡</button>
+      </div>
+
+      <div class="suggestions-label">— or pick a hot topic —</div>
+      <div class="suggestions">
+        <button class="chip" data-topic="Is AI dangerous?">Is AI dangerous?</button>
+        <button class="chip" data-topic="Should humans colonize Mars?">Colonize Mars?</button>
+        <button class="chip" data-topic="Is social media harmful?">Social media harmful?</button>
+        <button class="chip" data-topic="Will robots replace all jobs?">Robots replace jobs?</button>
+        <button class="chip" data-topic="Is free will an illusion?">Free will illusion?</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       SCREEN 2 — DEBATE ARENA
+  ═══════════════════════════════════════ -->
+  <section id="screen-arena" class="screen">
+
+    <!-- TOP BAR -->
+    <header class="top-bar">
+      <button id="back-btn" class="icon-btn" title="Change Topic">← Topic</button>
+      <div class="topic-pill">
+        <span id="current-topic-label">Topic</span>
+      </div>
+      <div class="top-right">
+        <span id="round-counter" class="round-badge">Round 1</span>
+        <button id="music-btn" class="icon-btn" title="Toggle Music">🔇</button>
+        <button id="theme-btn" class="icon-btn" title="Toggle Theme">☀️</button>
+      </div>
+    </header>
+
+    <!-- REEL STAGE -->
+    <div id="reel-stage">
+      <!-- Reels injected by JS -->
+      <div id="empty-stage" class="empty-stage">
+        <div class="spinner"></div>
+        <p>Assembling the minds…</p>
+      </div>
+    </div>
+
+    <!-- REEL NAVIGATION -->
+    <div class="reel-nav">
+      <button id="prev-btn" class="nav-btn" title="Previous">▲</button>
+      <div id="reel-dots"></div>
+      <button id="next-btn" class="nav-btn" title="Next">▼</button>
+    </div>
+
+    <!-- CONTROLS PANEL -->
+    <div class="controls-panel">
+      <button id="pause-btn" class="ctrl-btn" title="Pause/Resume">⏸ Pause</button>
+      <div class="speed-group">
+        <span class="ctrl-label">Speed</span>
+        <button class="speed-btn active" data-speed="slow">🐢</button>
+        <button class="speed-btn" data-speed="normal">⚡</button>
+        <button class="speed-btn" data-speed="fast">🚀</button>
+      </div>
+    </div>
+
+    <!-- USER INPUT -->
+    <div class="user-panel">
+      <div class="user-panel-inner">
+        <input
+          id="user-arg-input"
+          type="text"
+          placeholder="Your argument… join the debate!"
+          maxlength="200"
+          autocomplete="off"
+        />
+        <button id="join-btn" class="btn-join">Join ⚡</button>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- HEATED BANNER -->
+  <div id="heated-banner" class="heated-banner hidden">
+    🔥 HEATED ARGUMENT! 🔥
+  </div>
+
+  <!-- AUDIO -->
+  <audio id="bg-audio" src="/assets/bgmusic.mp3" loop></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
